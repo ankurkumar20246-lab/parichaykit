@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans/index.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght-italic.css";
+@import "@fontsource-variable/source-serif-4/index.css";
+@import "@fontsource-variable/source-serif-4/wght-italic.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+@import "@fontsource/noto-sans-devanagari/700.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Light Mode Default — Warm Editorial Stationery */
+  --rf-canvas: #FAF9F6;
+  --rf-surface: #FFFFFF;
+  --rf-surface-subtle: #F4F2ED;
+  --rf-border: #E5E2DC;
+  --rf-border-strong: #CEC8BD;
+
+  --rf-ink: #1C1917;
+  --rf-ink-muted: #57534E;
+  --rf-ink-faint: #78716C;
+
+  --rf-accent: #1E4D40;
+  --rf-accent-hover: #163A30;
+  --rf-accent-ink: #FAF9F6;
+  --rf-accent-tint: #ECF2EF;
+
+  --rf-pass: #2E6B4E;
+  --rf-pass-bg: #EEF5F1;
+  --rf-warn: #A16207;
+  --rf-warn-bg: #FEF7E8;
+  --rf-fail: #B91C1C;
+  --rf-fail-bg: #FDF0F0;
+
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.dark {
+  --rf-canvas: #161513;
+  --rf-surface: #1F1E1B;
+  --rf-surface-subtle: #282622;
+  --rf-border: #2E2C28;
+  --rf-border-strong: #45423B;
+
+  --rf-ink: #F5F3EF;
+  --rf-ink-muted: #B8B2A8;
+  --rf-ink-faint: #8C867D;
+
+  --rf-accent: #276654;
+  --rf-accent-hover: #1E4D40;
+  --rf-accent-ink: #FAF9F6;
+  --rf-accent-tint: #1A2D27;
+
+  --rf-pass: #53A57D;
+  --rf-pass-bg: #172B22;
+  --rf-warn: #D99B26;
+  --rf-warn-bg: #2C2314;
+  --rf-fail: #E06C6C;
+  --rf-fail-bg: #2F1919;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  background-color: var(--rf-canvas);
+  color: var(--rf-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--rf-canvas);
+  color: var(--rf-ink);
+  min-height: 100dvh;
+}
+
+/* Crisp Swiss hairline scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--rf-surface-subtle);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rf-border-strong);
+  border-radius: 4px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Print-Ready PDF Export Rules                                               */
+/* -------------------------------------------------------------------------- */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1c1917 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #resume-print-wrapper {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  #resume-print-sheet {
+    width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #1c1917 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .rf-page-break-guide {
+    display: none !important;
+  }
+
+  .rf-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .rf-section-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
