@@ -1,8 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server';
+﻿import { NextRequest, NextResponse } from 'next/server';
 import { checkRateLimit } from '@/lib/adapters/ratelimit';
-import { WritingAssistRequestSchema } from '@/lib/llm/types';
 import {
-  getSchemaForTask,
+  WritingAssistRequestSchema,
+  BulletRewriteAssistSchema,
+  SummaryAssistSchema,
+} from '@/lib/llm/types';
+import {
   invokeWritingProvider,
   resolveServerEnvWritingSettings,
 } from '@/lib/llm/providers';
@@ -10,7 +13,10 @@ import {
 export async function POST(req: NextRequest) {
   const clientIp =
     req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
-  const rate = await checkRateLimit(`writing-assist:${clientIp}`, 20, 60_000);
+  const rate = await checkRateLimit(`writing-assist:${clientIp}`, {
+    limit: 20,
+    windowMs: 60_000,
+  });
   if (!rate.allowed) {
     return NextResponse.json(
       { available: false, reason: 'rate-limited' },
@@ -44,7 +50,18 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const schema = getSchemaForTask(parsedReq.data.task);
-  const result = await invokeWritingProvider(settings, parsedReq.data, schema);
+  const result =
+    parsedReq.data.task === 'rewrite-bullet'
+      ? await invokeWritingProvider(
+          settings,
+          parsedReq.data,
+          BulletRewriteAssistSchema
+        )
+      : await invokeWritingProvider(
+          settings,
+          parsedReq.data,
+          SummaryAssistSchema
+        );
+
   return NextResponse.json(result, { status: 200 });
 }
