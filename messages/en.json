@@ -1,6 +1,6 @@
 {
   "Common": {
-    "appName": "ResumeForge",
+    "appName": "ParichayKit",
     "tagline": "Local-first ATS resume builder",
     "privacyNotice": "Your data stays on your device.",
     "savedLocally": "Saved to browser",
@@ -88,7 +88,7 @@
     "openBuilder": "Open editor",
     "updated": "Updated",
     "importSuccess": "Backup imported into local storage.",
-    "importError": "Could not read backup file. Please verify it is a valid ResumeForge JSON export.",
+    "importError": "Could not read backup file. Please verify it is a valid ParichayKit JSON export.",
     "searchPlaceholder": "Search resumes by title or role..."
   },
   "Templates": {
@@ -158,6 +158,6 @@
   },
   "Privacy": {
     "title": "Privacy & Local Storage",
-    "subtitle": "ResumeForge is built so your career documents never need to leave your computer or phone."
+    "subtitle": "ParichayKit is built so your career documents never need to leave your computer or phone."
   }
 }
