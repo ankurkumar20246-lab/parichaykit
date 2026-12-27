@@ -1,6 +1,7 @@
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { Analytics } from '@vercel/analytics/next';
 import { routing, isRtlLocale } from '@/i18n/routing';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -37,6 +38,7 @@ export default async function LocaleLayout({
             <MobileBottomNav />
           </ThemeProvider>
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );
